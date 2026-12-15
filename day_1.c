@@ -73,7 +73,10 @@ int main(void) {
 
     /* find the three highest counts*/
     struct nlist none = { .name = 0, .defn = 0, .next = NULL};
+    struct nlist low_none = { .name = 0, .defn = 10000, .next = NULL};
     struct nlist *first = &none, *second = &none, *third = &none;
+    struct nlist *first_least = 
+        &low_none, *second_least = &low_none, *third_least = &low_none;
 
     for (int i =0; i< HASHSIZE; i++)
     {
@@ -94,10 +97,31 @@ int main(void) {
             {
                 third = np;
             }
+
+            /* second star: find the least common numbers*/
+            
+            if (np->defn < first_least->defn) 
+            {
+                third_least = second_least;
+                second_least = first_least;
+                first_least = np;
+            } 
+            else if (np->defn < second_least->defn) 
+            {
+                third_least = second_least;
+                second_least = np;
+            } 
+            else if (np->defn < third_least->defn) 
+            {
+                third_least = np;
+            }
         }
     }
-    printf("%d %d %d\n %d\n", first->name, second->name, third->name,
-        first->name*second->name*third->name);
+    printf("highest: %d %d %d\n %d\n lowest: %d %d %d\n %d\n", 
+        first->name, second->name, third->name,
+        first->name*second->name*third->name,
+        first_least->name, second_least->name, third_least->name,
+        first_least->name * second_least->name * third_least->name);
 
     fclose(fptr);
     return 0;

@@ -1,3 +1,3 @@
 # Advent-of-Code-2026
 
-Merry Christmas
+Find correct input.txt at https://adventofcode.com/2026
