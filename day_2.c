@@ -25,6 +25,12 @@ int map_colors(char color){
     }
 }
 
+void easyprint(int count, char color){
+    for (int i = 0; i < count; i ++){
+        printf("%c", color);
+    }
+}
+
 int main() {
     FILE *fptr;
     fptr = fopen("input.txt", "r");
@@ -35,6 +41,8 @@ int main() {
     int current = 0;
     int diff;
     int sum = 0;
+
+    int count[6] = {0, 0, 0, 0, 0, 0};
 
     while(fscanf(fptr, "%c", &color) == 1) 
     {
@@ -47,9 +55,37 @@ int main() {
         }
         sum += diff;
         recent = current;
+        count[current-1] += 1;
     }
 
-    printf("distance: %d", sum);
+
+
+    printf("Part 1 \n\nDistance: %d \n", sum);
+
+    printf("\nPart 2 \n\n");
+
+    recent = 0;
+
+    int second_sum = ((count[0]) * 6);
+
+    for(int i = 5; i>0; i--){
+        if (count[i]){
+            // add distance between colors and distance within one color 
+            second_sum += i - recent >= 0 ? i - recent : i - recent + 6;
+            second_sum += ((count[i] - 1 ) * 6) ;
+            recent = i;
+        }
+    }
+
+    printf("Sum: %d \n", second_sum);
+
+    /* prints the rearranged path for part 2*/
+    // easyprint(count[0], 'r');
+    // easyprint(count[5], 'v');
+    // easyprint(count[4], 'b');
+    // easyprint(count[3], 'g');
+    // easyprint(count[2], 'y');
+    // easyprint(count[1], 'o');
 
     fclose(fptr);
     return 0;
